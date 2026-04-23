@@ -34,10 +34,6 @@ function App() {
           onProductionChange={setSelectedProductionId}
           onPeriodChange={setSelectedPeriod}
         />
-        <p className="max-w-3xl text-slate-300">
-          Week/month period slicing is now wired to timeline-aware score
-          calculations, JARVIS context, and drill-down summaries.
-        </p>
         <p className="text-sm text-cyan-200">
           Active production: {activeProduction.name} (Week{' '}
           {activeProduction.weekNumber}/{activeProduction.totalWeeks}) • Period:{' '}

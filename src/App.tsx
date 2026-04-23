@@ -18,7 +18,7 @@ function App() {
     periodWindow,
     scores,
   } = useProductionData()
-  const jarvis = useJarvis(activeProduction, scores, selectedPeriod)
+  const { loading: jarvisLoading, ...jarvis } = useJarvis(activeProduction, scores, selectedPeriod)
 
   if (!activeProduction || productions.length === 0 || !scores || !periodWindow) {
     return null
@@ -46,9 +46,9 @@ function App() {
 
         <JarvisPanel
           key={jarvis.summary}
-          summary={jarvis.summary}
-          highlights={jarvis.highlights}
-          pitfalls={jarvis.pitfalls}
+          summary={jarvisLoading ? 'JARVIS is analyzing production data...' : jarvis.summary}
+          highlights={jarvisLoading ? [] : jarvis.highlights}
+          pitfalls={jarvisLoading ? [] : jarvis.pitfalls}
         />
         <ArcReactorChart
           scores={scores}

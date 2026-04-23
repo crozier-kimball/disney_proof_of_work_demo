@@ -243,8 +243,8 @@ Use this section to track actual implementation progress across sessions.
 
 - [x] Phase 0: Project operating structure initialized (`.tmp/`, `tools/`, `workflows/`, `session-logs/`)
 - [x] Phase 1: Scaffold Vite + React + TypeScript + Tailwind
-- [ ] Phase 2: Define types and place source-of-truth data in `src/data/productions.json`
-- [ ] Phase 3: Build `ArcReactorChart`
+- [x] Phase 2: Define types and place source-of-truth data in `src/data/productions.json`
+- [x] Phase 3: Build `ArcReactorChart`
 - [ ] Phase 4: Build `Header` with production selector + filter
 - [ ] Phase 5: Build drill-down panels (Cost, Schedule, Quality)
 - [ ] Phase 6: Wire `useProductionData` and shared filter state

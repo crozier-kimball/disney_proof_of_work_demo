@@ -1,4 +1,17 @@
+import ArcReactorChart from './components/ArcReactorChart/ArcReactorChart'
+import productionsData from './data/productions.json'
+import type { ProductionDataset } from './types/production'
+import { calculateIronTriangleScores } from './utils/healthScores'
+
 function App() {
+  const dataset = productionsData as ProductionDataset
+  const activeProduction = dataset.productions[0]
+  if (!activeProduction) {
+    return null
+  }
+
+  const scores = calculateIronTriangleScores(activeProduction)
+
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
       <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-6 py-10">
@@ -7,16 +20,14 @@ function App() {
         </p>
         <h1 className="text-4xl font-semibold">Iron Triangle</h1>
         <p className="max-w-3xl text-slate-300">
-          Phase 1 complete: React + TypeScript + Vite + Tailwind are configured.
-          Next, we will wire the production data model and start building the arc
-          reactor chart components.
+          Phase 3 complete: Arc Reactor chart is now rendering Cost, Schedule,
+          and Quality scores from typed production data.
         </p>
-        <button
-          type="button"
-          className="w-fit rounded-md bg-cyan-400 px-4 py-2 font-medium text-slate-950"
-        >
-          Click me
-        </button>
+        <p className="text-sm text-cyan-200">
+          Active production: {activeProduction.name} (Week{' '}
+          {activeProduction.weekNumber}/{activeProduction.totalWeeks})
+        </p>
+        <ArcReactorChart scores={scores} />
       </section>
     </main>
   )

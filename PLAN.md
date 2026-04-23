@@ -237,6 +237,24 @@ disney-iron-triangle/
 
 ---
 
+## Execution Progress (Living)
+
+Use this section to track actual implementation progress across sessions.
+
+- [x] Phase 0: Project operating structure initialized (`.tmp/`, `tools/`, `workflows/`, `session-logs/`)
+- [x] Phase 1: Scaffold Vite + React + TypeScript + Tailwind
+- [ ] Phase 2: Define types and place source-of-truth data in `src/data/productions.json`
+- [ ] Phase 3: Build `ArcReactorChart`
+- [ ] Phase 4: Build `Header` with production selector + filter
+- [ ] Phase 5: Build drill-down panels (Cost, Schedule, Quality)
+- [ ] Phase 6: Wire `useProductionData` and shared filter state
+- [ ] Phase 7: Build `JarvisPanel` UI with typewriter animation (local/static first)
+- [ ] Phase 8: Polish visuals and responsive behavior
+- [ ] Phase 9: README and deployment configuration
+- [ ] Phase 10: Copilot Studio integration layer (separate exploration stream)
+
+---
+
 ## Validation Checklist
 
 **Setup**

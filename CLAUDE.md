@@ -38,6 +38,26 @@ When you hit an error:
 **3. Keep workflows current**
 Workflows should evolve as you learn. When you find better methods, discover constraints, or encounter recurring issues, update the workflow. That said, don't create or overwrite workflows without asking unless I explicitly tell you to. These are your instructions and need to be preserved and refined, not tossed after one use.
 
+## Build Session Discipline
+
+**1. Update the plan at every phase**
+- As each build phase is completed, update `PLAN.md` to reflect:
+  - what was completed
+  - what changed from the original plan
+  - what is next
+- Treat `PLAN.md` as a living execution log, not a static document.
+
+**2. Create and maintain session logs**
+- For every build session, create a session log in `session-logs/`.
+- Log file name format: `YYYY-MM-DD-HHMM-session.md` (24-hour local time).
+- Each session log must include:
+  - session objective
+  - key decisions made
+  - implementation steps taken
+  - blockers/questions
+  - outcomes and next actions
+- Update the same session log throughout that session rather than creating multiple files for one session.
+
 ## The Self-Improvement Loop
 
 Every failure is a chance to make the system stronger:

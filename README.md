@@ -2,7 +2,7 @@
 
 AI-augmented production health dashboard for studio finance and production executives.
 
-**[Live Demo](https://your-vercel-url.vercel.app)** · **[Walkthrough](https://your-loom-url)**
+**[Live Demo](https://disney-proof-of-work-demo.vercel.app)** · **[Walkthrough](https://www.loom.com/share/6f855061d6e3478fb451944dd6a2de8e)**
 
 ---
 

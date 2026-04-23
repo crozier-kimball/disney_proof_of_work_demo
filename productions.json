@@ -1,0 +1,682 @@
+{
+  "productions": [
+    {
+      "id": "prod-asgard",
+      "name": "Project Asgard",
+      "phase": "Production",
+      "weekNumber": 7,
+      "totalWeeks": 14,
+      "budget": {
+        "total": 48000000,
+        "departments": [
+          {
+            "name": "Above-the-Line",
+            "budget": 7200000,
+            "actual": 7920000,
+            "committed": 8200000
+          },
+          {
+            "name": "Production",
+            "budget": 16800000,
+            "actual": 18480000,
+            "committed": 19200000
+          },
+          {
+            "name": "Art & Set",
+            "budget": 4800000,
+            "actual": 5280000,
+            "committed": 5600000
+          },
+          {
+            "name": "Costumes & Makeup",
+            "budget": 2400000,
+            "actual": 2640000,
+            "committed": 2800000
+          },
+          {
+            "name": "Visual Effects",
+            "budget": 9600000,
+            "actual": 10560000,
+            "committed": 11000000
+          },
+          {
+            "name": "Post-Production",
+            "budget": 4800000,
+            "actual": 5280000,
+            "committed": 5600000
+          },
+          {
+            "name": "Contingency",
+            "budget": 2400000,
+            "actual": 2640000,
+            "committed": 2800000
+          }
+        ]
+      },
+      "schedule": {
+        "milestones": [
+          {
+            "name": "Principal Photography Begin",
+            "planned": "2026-01-20",
+            "actual": "2026-01-18",
+            "status": "complete"
+          },
+          {
+            "name": "Act I Principal Photography Complete",
+            "planned": "2026-02-10",
+            "actual": "2026-02-08",
+            "status": "complete"
+          },
+          {
+            "name": "Act II Principal Photography Complete",
+            "planned": "2026-02-24",
+            "actual": null,
+            "status": "delayed"
+          },
+          {
+            "name": "Act III Reshoots Begin",
+            "planned": "2026-03-10",
+            "actual": "2026-03-15",
+            "status": "complete"
+          },
+          {
+            "name": "Final Principal Photography Complete",
+            "planned": "2026-03-20",
+            "actual": null,
+            "status": "projected"
+          },
+          {
+            "name": "Initial DI Lock",
+            "planned": "2026-05-01",
+            "actual": null,
+            "status": "projected"
+          }
+        ],
+        "daysAheadBehind": -7
+      },
+      "quality": {
+        "deliverables": [
+          {
+            "id": "dlv-asg-001",
+            "name": "Week 1 Director's Cut — Scene 1-8",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-01-27"
+          },
+          {
+            "id": "dlv-asg-002",
+            "name": "VFX Composite — Sequence 2A",
+            "status": "approved",
+            "revisionCycles": 2,
+            "submittedDate": "2026-02-03"
+          },
+          {
+            "id": "dlv-asg-003",
+            "name": "Production Design Approval — Act I Sets",
+            "status": "approved",
+            "revisionCycles": 0,
+            "submittedDate": "2026-01-25"
+          },
+          {
+            "id": "dlv-asg-004",
+            "name": "ADR Session — Lead Cast",
+            "status": "in-revision",
+            "revisionCycles": 2,
+            "submittedDate": "2026-02-10"
+          },
+          {
+            "id": "dlv-asg-005",
+            "name": "Color Grade — Act II Sequences",
+            "status": "in-revision",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-15"
+          },
+          {
+            "id": "dlv-asg-006",
+            "name": "Sound Mix — Reels 1-2",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-18"
+          },
+          {
+            "id": "dlv-asg-007",
+            "name": "VFX Composite — Sequence 3B",
+            "status": "approved",
+            "revisionCycles": 2,
+            "submittedDate": "2026-02-20"
+          },
+          {
+            "id": "dlv-asg-008",
+            "name": "Costume Design Finals — Supporting Cast",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-12"
+          },
+          {
+            "id": "dlv-asg-009",
+            "name": "Week 2 Director's Cut — Scene 9-16",
+            "status": "approved",
+            "revisionCycles": 2,
+            "submittedDate": "2026-02-05"
+          },
+          {
+            "id": "dlv-asg-010",
+            "name": "Stunt Coordination Plan — Act III",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-01-30"
+          },
+          {
+            "id": "dlv-asg-011",
+            "name": "VFX Composite — Sequence 4A",
+            "status": "in-revision",
+            "revisionCycles": 3,
+            "submittedDate": "2026-02-28"
+          },
+          {
+            "id": "dlv-asg-012",
+            "name": "Sound Effects Library — Act I",
+            "status": "approved",
+            "revisionCycles": 0,
+            "submittedDate": "2026-02-22"
+          },
+          {
+            "id": "dlv-asg-013",
+            "name": "Week 3 Director's Cut — Scene 17-24",
+            "status": "in-revision",
+            "revisionCycles": 2,
+            "submittedDate": "2026-02-12"
+          },
+          {
+            "id": "dlv-asg-014",
+            "name": "Makeup Design Sheets — Lead Characters",
+            "status": "pending",
+            "revisionCycles": 0,
+            "submittedDate": null
+          },
+          {
+            "id": "dlv-asg-015",
+            "name": "Location Scouting Report — Act II",
+            "status": "pending",
+            "revisionCycles": 0,
+            "submittedDate": null
+          },
+          {
+            "id": "dlv-asg-016",
+            "name": "Music Temp Track — Full Picture",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-25"
+          },
+          {
+            "id": "dlv-asg-017",
+            "name": "Budget Reconciliation — Week 7",
+            "status": "pending",
+            "revisionCycles": 0,
+            "submittedDate": null
+          },
+          {
+            "id": "dlv-asg-018",
+            "name": "Reshoots Plan — Act II Sequences",
+            "status": "approved",
+            "revisionCycles": 2,
+            "submittedDate": "2026-03-01"
+          }
+        ],
+        "weeklyAcceptanceRate": [0.84, 0.82, 0.81, 0.79, 0.80, 0.79, 0.80]
+      }
+    },
+    {
+      "id": "prod-bifrost",
+      "name": "Project Bifrost",
+      "phase": "Production",
+      "weekNumber": 4,
+      "totalWeeks": 12,
+      "budget": {
+        "total": 32000000,
+        "departments": [
+          {
+            "name": "Above-the-Line",
+            "budget": 4800000,
+            "actual": 4800000,
+            "committed": 4800000
+          },
+          {
+            "name": "Production",
+            "budget": 11200000,
+            "actual": 11200000,
+            "committed": 11400000
+          },
+          {
+            "name": "Art & Set",
+            "budget": 3200000,
+            "actual": 3200000,
+            "committed": 3200000
+          },
+          {
+            "name": "Costumes & Makeup",
+            "budget": 1600000,
+            "actual": 1600000,
+            "committed": 1600000
+          },
+          {
+            "name": "Visual Effects",
+            "budget": 4800000,
+            "actual": 4800000,
+            "committed": 4900000
+          },
+          {
+            "name": "Post-Production",
+            "budget": 3200000,
+            "actual": 3200000,
+            "committed": 3200000
+          },
+          {
+            "name": "Contingency",
+            "budget": 3200000,
+            "actual": 3800000,
+            "committed": 3800000
+          }
+        ]
+      },
+      "schedule": {
+        "milestones": [
+          {
+            "name": "Principal Photography Begin",
+            "planned": "2026-02-02",
+            "actual": "2026-02-02",
+            "status": "complete"
+          },
+          {
+            "name": "Act I Principal Photography Complete",
+            "planned": "2026-02-23",
+            "actual": "2026-02-23",
+            "status": "complete"
+          },
+          {
+            "name": "Act II Principal Photography Complete",
+            "planned": "2026-03-16",
+            "actual": null,
+            "status": "projected"
+          },
+          {
+            "name": "Act III Principal Photography Complete",
+            "planned": "2026-03-30",
+            "actual": null,
+            "status": "projected"
+          },
+          {
+            "name": "Initial DI Lock",
+            "planned": "2026-05-11",
+            "actual": null,
+            "status": "projected"
+          }
+        ],
+        "daysAheadBehind": 1
+      },
+      "quality": {
+        "deliverables": [
+          {
+            "id": "dlv-bif-001",
+            "name": "Week 1 Director's Cut — Opening Sequence",
+            "status": "approved",
+            "revisionCycles": 0,
+            "submittedDate": "2026-02-09"
+          },
+          {
+            "id": "dlv-bif-002",
+            "name": "Production Design Approval — Main Location",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-05"
+          },
+          {
+            "id": "dlv-bif-003",
+            "name": "VFX Composite — Sequence 1A",
+            "status": "approved",
+            "revisionCycles": 0,
+            "submittedDate": "2026-02-12"
+          },
+          {
+            "id": "dlv-bif-004",
+            "name": "ADR Session — Lead Cast",
+            "status": "approved",
+            "revisionCycles": 0,
+            "submittedDate": "2026-02-16"
+          },
+          {
+            "id": "dlv-bif-005",
+            "name": "Week 2 Director's Cut — Mid-Section",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-19"
+          },
+          {
+            "id": "dlv-bif-006",
+            "name": "Costume Design Finals",
+            "status": "approved",
+            "revisionCycles": 0,
+            "submittedDate": "2026-02-08"
+          },
+          {
+            "id": "dlv-bif-007",
+            "name": "Sound Mix — Reels 1-2",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-23"
+          },
+          {
+            "id": "dlv-bif-008",
+            "name": "Color Grade — Act I Sequences",
+            "status": "approved",
+            "revisionCycles": 0,
+            "submittedDate": "2026-02-20"
+          },
+          {
+            "id": "dlv-bif-009",
+            "name": "VFX Composite — Sequence 2B",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-26"
+          },
+          {
+            "id": "dlv-bif-010",
+            "name": "Music Temp Track — Full Picture",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-27"
+          },
+          {
+            "id": "dlv-bif-011",
+            "name": "Makeup Design Sheets",
+            "status": "in-revision",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-14"
+          },
+          {
+            "id": "dlv-bif-012",
+            "name": "Location Scouting Report",
+            "status": "pending",
+            "revisionCycles": 0,
+            "submittedDate": null
+          },
+          {
+            "id": "dlv-bif-013",
+            "name": "Budget Reconciliation — Week 4",
+            "status": "pending",
+            "revisionCycles": 0,
+            "submittedDate": null
+          },
+          {
+            "id": "dlv-bif-014",
+            "name": "Stunt Coordination Approval",
+            "status": "approved",
+            "revisionCycles": 0,
+            "submittedDate": "2026-02-10"
+          }
+        ],
+        "weeklyAcceptanceRate": [0.90, 0.91, 0.89, 0.92]
+      }
+    },
+    {
+      "id": "prod-mjolnir",
+      "name": "Project Mjolnir",
+      "phase": "Production",
+      "weekNumber": 9,
+      "totalWeeks": 16,
+      "budget": {
+        "total": 65000000,
+        "departments": [
+          {
+            "name": "Above-the-Line",
+            "budget": 10400000,
+            "actual": 10140000,
+            "committed": 10400000
+          },
+          {
+            "name": "Production",
+            "budget": 24700000,
+            "actual": 24100000,
+            "committed": 24700000
+          },
+          {
+            "name": "Art & Set",
+            "budget": 6500000,
+            "actual": 6370000,
+            "committed": 6500000
+          },
+          {
+            "name": "Costumes & Makeup",
+            "budget": 3900000,
+            "actual": 3835000,
+            "committed": 3900000
+          },
+          {
+            "name": "Visual Effects",
+            "budget": 13000000,
+            "actual": 12870000,
+            "committed": 13000000
+          },
+          {
+            "name": "Post-Production",
+            "budget": 4550000,
+            "actual": 4557000,
+            "committed": 4650000
+          },
+          {
+            "name": "Contingency",
+            "budget": 1950000,
+            "actual": 1835000,
+            "committed": 1950000
+          }
+        ]
+      },
+      "schedule": {
+        "milestones": [
+          {
+            "name": "Principal Photography Begin",
+            "planned": "2025-12-15",
+            "actual": "2025-12-12",
+            "status": "complete"
+          },
+          {
+            "name": "Act I Principal Photography Complete",
+            "planned": "2026-01-12",
+            "actual": "2026-01-08",
+            "status": "complete"
+          },
+          {
+            "name": "Act II Principal Photography Complete",
+            "planned": "2026-02-09",
+            "actual": "2026-02-03",
+            "status": "complete"
+          },
+          {
+            "name": "Act III Principal Photography Complete",
+            "planned": "2026-03-09",
+            "actual": "2026-03-01",
+            "status": "complete"
+          },
+          {
+            "name": "Pickup Shots Complete",
+            "planned": "2026-03-23",
+            "actual": "2026-03-16",
+            "status": "complete"
+          },
+          {
+            "name": "Initial DI Lock",
+            "planned": "2026-05-18",
+            "actual": null,
+            "status": "projected"
+          },
+          {
+            "name": "Final DCP Delivery",
+            "planned": "2026-06-08",
+            "actual": null,
+            "status": "projected"
+          }
+        ],
+        "daysAheadBehind": 5
+      },
+      "quality": {
+        "deliverables": [
+          {
+            "id": "dlv-mjo-001",
+            "name": "Week 1 Director's Cut — Sequence A",
+            "status": "approved",
+            "revisionCycles": 0,
+            "submittedDate": "2025-12-22"
+          },
+          {
+            "id": "dlv-mjo-002",
+            "name": "VFX Composite — Complex Action Sequence",
+            "status": "in-revision",
+            "revisionCycles": 4,
+            "submittedDate": "2025-12-29"
+          },
+          {
+            "id": "dlv-mjo-003",
+            "name": "Production Design Approval — Exterior Set",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2025-12-18"
+          },
+          {
+            "id": "dlv-mjo-004",
+            "name": "ADR Session — Lead Cast Round 1",
+            "status": "in-revision",
+            "revisionCycles": 2,
+            "submittedDate": "2026-01-15"
+          },
+          {
+            "id": "dlv-mjo-005",
+            "name": "Week 2 Director's Cut — Sequence B",
+            "status": "in-revision",
+            "revisionCycles": 3,
+            "submittedDate": "2026-01-06"
+          },
+          {
+            "id": "dlv-mjo-006",
+            "name": "Color Grade — Sequence A1",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-01-20"
+          },
+          {
+            "id": "dlv-mjo-007",
+            "name": "VFX Composite — Secondary Sequence",
+            "status": "in-revision",
+            "revisionCycles": 5,
+            "submittedDate": "2026-01-22"
+          },
+          {
+            "id": "dlv-mjo-008",
+            "name": "Costume Design Finals — Main Characters",
+            "status": "approved",
+            "revisionCycles": 2,
+            "submittedDate": "2026-01-08"
+          },
+          {
+            "id": "dlv-mjo-009",
+            "name": "Week 3 Director's Cut — Sequence C",
+            "status": "in-revision",
+            "revisionCycles": 3,
+            "submittedDate": "2026-01-13"
+          },
+          {
+            "id": "dlv-mjo-010",
+            "name": "Sound Mix — Act I Sections",
+            "status": "in-revision",
+            "revisionCycles": 2,
+            "submittedDate": "2026-02-01"
+          },
+          {
+            "id": "dlv-mjo-011",
+            "name": "Makeup Design Sheets",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-01-10"
+          },
+          {
+            "id": "dlv-mjo-012",
+            "name": "VFX Composite — Sequence D",
+            "status": "in-revision",
+            "revisionCycles": 4,
+            "submittedDate": "2026-02-05"
+          },
+          {
+            "id": "dlv-mjo-013",
+            "name": "Location Scouting Report — Mountain Locations",
+            "status": "approved",
+            "revisionCycles": 0,
+            "submittedDate": "2025-12-10"
+          },
+          {
+            "id": "dlv-mjo-014",
+            "name": "Music Temp Track — Act I",
+            "status": "in-revision",
+            "revisionCycles": 3,
+            "submittedDate": "2026-02-08"
+          },
+          {
+            "id": "dlv-mjo-015",
+            "name": "Week 4 Director's Cut — Sequence E",
+            "status": "in-revision",
+            "revisionCycles": 4,
+            "submittedDate": "2026-01-27"
+          },
+          {
+            "id": "dlv-mjo-016",
+            "name": "Stunt Coordination Plan — Major Action",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2025-12-16"
+          },
+          {
+            "id": "dlv-mjo-017",
+            "name": "Color Grade — Sequence B",
+            "status": "in-revision",
+            "revisionCycles": 2,
+            "submittedDate": "2026-02-10"
+          },
+          {
+            "id": "dlv-mjo-018",
+            "name": "Sound Effects Library — Act II",
+            "status": "approved",
+            "revisionCycles": 1,
+            "submittedDate": "2026-02-12"
+          },
+          {
+            "id": "dlv-mjo-019",
+            "name": "VFX Composite — Finale Sequence",
+            "status": "in-revision",
+            "revisionCycles": 3,
+            "submittedDate": "2026-02-18"
+          },
+          {
+            "id": "dlv-mjo-020",
+            "name": "ADR Session — Supporting Cast",
+            "status": "in-revision",
+            "revisionCycles": 2,
+            "submittedDate": "2026-02-20"
+          },
+          {
+            "id": "dlv-mjo-021",
+            "name": "Budget Reconciliation — Week 9",
+            "status": "pending",
+            "revisionCycles": 0,
+            "submittedDate": null
+          },
+          {
+            "id": "dlv-mjo-022",
+            "name": "Pickup Shots Schedule & Budget",
+            "status": "pending",
+            "revisionCycles": 0,
+            "submittedDate": null
+          }
+        ],
+        "weeklyAcceptanceRate": [0.88, 0.85, 0.82, 0.76, 0.70, 0.64, 0.61, 0.58, 0.56]
+      }
+    }
+  ]
+}

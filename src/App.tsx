@@ -25,7 +25,7 @@ function App() {
 
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
-      <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-6 py-10">
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-6 py-10">
         <Header
           productions={productions}
           selectedProductionId={selectedProductionId}
@@ -34,25 +34,29 @@ function App() {
           onPeriodChange={setSelectedPeriod}
         />
         <p className="max-w-3xl text-slate-300">
-          Phase 7 complete: JARVIS panel now renders a local AI-style briefing
-          with typewriter summary, highlights, and pitfalls.
+          Phase 8 complete: layout and visual polish now add stronger arc-reactor
+          glow language and improved large-screen structure.
         </p>
         <p className="text-sm text-cyan-200">
           Active production: {activeProduction.name} (Week{' '}
           {activeProduction.weekNumber}/{activeProduction.totalWeeks}) • Period:{' '}
           {selectedPeriod === 'week' ? 'Week' : 'Month'}
         </p>
-        <JarvisPanel
-          key={jarvis.summary}
-          summary={jarvis.summary}
-          highlights={jarvis.highlights}
-          pitfalls={jarvis.pitfalls}
-        />
-        <ArcReactorChart
-          scores={scores}
-          activeAxis={activeAxis}
-          onAxisSelect={setActiveAxis}
-        />
+
+        <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
+          <ArcReactorChart
+            scores={scores}
+            activeAxis={activeAxis}
+            onAxisSelect={setActiveAxis}
+          />
+          <JarvisPanel
+            key={jarvis.summary}
+            summary={jarvis.summary}
+            highlights={jarvis.highlights}
+            pitfalls={jarvis.pitfalls}
+          />
+        </div>
+
         <DrillDownPanel production={activeProduction} activeAxis={activeAxis} />
       </section>
     </main>

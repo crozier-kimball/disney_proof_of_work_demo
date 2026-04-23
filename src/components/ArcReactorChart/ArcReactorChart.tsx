@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 import {
   PolarAngleAxis,
   PolarGrid,
@@ -45,6 +47,7 @@ function ArcReactorChart({
   activeAxis,
   onAxisSelect,
 }: ArcReactorChartProps) {
+  const [motionEnabled, setMotionEnabled] = useState(true)
   const chartData = [
     {
       key: 'cost',
@@ -67,11 +70,34 @@ function ArcReactorChart({
   ]
 
   return (
-    <section className="rounded-xl border border-cyan-900/40 bg-slate-900/60 p-6">
-      <p className="text-xs uppercase tracking-[0.2em] text-cyan-300">
-        Arc Reactor Chart
-      </p>
-      <div className="relative mx-auto mt-8 h-[420px] max-w-[560px]">
+    <section className="rounded-xl border border-cyan-900/40 bg-slate-900/60 p-6 shadow-[0_0_40px_rgba(0,212,255,0.08)]">
+      <div className="flex items-start justify-between gap-4">
+        <p className="pt-2 text-xs uppercase tracking-[0.2em] text-cyan-300">
+          Arc Reactor Chart
+        </p>
+        <div className="flex flex-col items-end gap-2">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+            <input
+              type="checkbox"
+              checked={motionEnabled}
+              onChange={(event) => setMotionEnabled(event.target.checked)}
+              className="accent-cyan-400"
+            />
+            Animations
+          </label>
+        </div>
+      </div>
+
+      <div
+        className={`arc-reactor-shell relative mx-auto mt-6 h-[420px] max-w-[560px] ${
+          motionEnabled ? 'arc-anim-sync' : 'arc-anim-off'
+        }`}
+      >
+        <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+          <div className="arc-reactor-backpulse h-[238px] w-[238px] rounded-full border border-cyan-400/35" />
+          <div className="arc-reactor-core absolute h-6 w-6 rounded-full bg-cyan-300/80 shadow-[0_0_20px_rgba(0,212,255,0.85)]" />
+        </div>
+
         {AXES.map((axis) => {
           const datum = chartData.find((entry) => entry.key === axis.key)
           if (!datum) return null
@@ -100,7 +126,7 @@ function ArcReactorChart({
         })}
 
         <ResponsiveContainer width="100%" height="100%">
-          <RadarChart data={chartData} outerRadius="67%">
+          <RadarChart data={chartData} outerRadius="67%" cx="50%" cy="50%">
             <PolarGrid stroke="#1f3b4d" />
             <PolarAngleAxis dataKey="axis" tick={false} />
             <PolarRadiusAxis
@@ -111,6 +137,7 @@ function ArcReactorChart({
             />
             <Radar
               dataKey={() => 100}
+              className="arc-reactor-triangle-outline"
               stroke="#00d4ff"
               fillOpacity={0}
               strokeWidth={2}

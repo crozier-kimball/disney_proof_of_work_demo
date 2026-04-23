@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react'
 
-import ArcReactorChart from './components/ArcReactorChart/ArcReactorChart'
+import ArcReactorChart, {
+  type DrillDownAxis,
+} from './components/ArcReactorChart/ArcReactorChart'
+import DrillDownPanel from './components/DrillDown/DrillDownPanel'
 import Header, { type PeriodFilter } from './components/Header/Header'
 import productionsData from './data/productions.json'
 import type { ProductionDataset } from './types/production'
@@ -12,6 +15,7 @@ function App() {
     dataset.productions[0]?.id ?? '',
   )
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodFilter>('week')
+  const [activeAxis, setActiveAxis] = useState<DrillDownAxis>('cost')
 
   const activeProduction = useMemo(
     () =>
@@ -38,15 +42,20 @@ function App() {
           onPeriodChange={setSelectedPeriod}
         />
         <p className="max-w-3xl text-slate-300">
-          Phase 4 complete: header controls now drive production selection and
-          period context for the Arc Reactor view.
+          Phase 5 complete: axis controls around the Arc Reactor now switch live
+          drill-down panels for Cost, Schedule, and Quality.
         </p>
         <p className="text-sm text-cyan-200">
           Active production: {activeProduction.name} (Week{' '}
           {activeProduction.weekNumber}/{activeProduction.totalWeeks}) • Period:{' '}
           {selectedPeriod === 'week' ? 'Week' : 'Month'}
         </p>
-        <ArcReactorChart scores={scores} />
+        <ArcReactorChart
+          scores={scores}
+          activeAxis={activeAxis}
+          onAxisSelect={setActiveAxis}
+        />
+        <DrillDownPanel production={activeProduction} activeAxis={activeAxis} />
       </section>
     </main>
   )

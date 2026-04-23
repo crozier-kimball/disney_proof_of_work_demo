@@ -10,29 +10,56 @@ import {
 import type { IronTriangleScores } from '../../utils/healthScores'
 import { getHealthColor } from '../../utils/healthScores'
 
+type DrillDownAxis = 'cost' | 'schedule' | 'quality'
+
 type ArcReactorChartProps = {
   scores: IronTriangleScores
+  activeAxis: DrillDownAxis
+  onAxisSelect: (axis: DrillDownAxis) => void
 }
 
-const AXES = [
-  { key: 'cost', label: 'Cost Variance (%)' },
-  { key: 'schedule', label: 'Schedule Adherence' },
-  { key: 'quality', label: 'Quality Index' },
+const AXES: Array<{
+  key: DrillDownAxis
+  label: string
+  positionClass: string
+}> = [
+  {
+    key: 'cost',
+    label: 'Cost Variance (%)',
+    positionClass: 'left-1/2 top-0 -translate-x-1/2 -translate-y-1/2',
+  },
+  {
+    key: 'schedule',
+    label: 'Schedule Adherence',
+    positionClass: 'right-0 top-[58%] translate-x-1/3 -translate-y-1/2',
+  },
+  {
+    key: 'quality',
+    label: 'Quality Index',
+    positionClass: 'left-0 top-[58%] -translate-x-1/3 -translate-y-1/2',
+  },
 ] as const
 
-function ArcReactorChart({ scores }: ArcReactorChartProps) {
+function ArcReactorChart({
+  scores,
+  activeAxis,
+  onAxisSelect,
+}: ArcReactorChartProps) {
   const chartData = [
     {
+      key: 'cost',
       axis: 'Cost Variance (%)',
       score: scores.cost,
       color: getHealthColor(scores.cost),
     },
     {
+      key: 'schedule',
       axis: 'Schedule Adherence',
       score: scores.schedule,
       color: getHealthColor(scores.schedule),
     },
     {
+      key: 'quality',
       axis: 'Quality Index',
       score: scores.quality,
       color: getHealthColor(scores.quality),
@@ -44,19 +71,49 @@ function ArcReactorChart({ scores }: ArcReactorChartProps) {
       <p className="text-xs uppercase tracking-[0.2em] text-cyan-300">
         Arc Reactor Chart
       </p>
-      <div className="mt-4 h-[360px] w-full">
+      <div className="relative mx-auto mt-8 h-[420px] max-w-[560px]">
+        {AXES.map((axis) => {
+          const datum = chartData.find((entry) => entry.key === axis.key)
+          if (!datum) return null
+
+          return (
+            <button
+              key={axis.key}
+              type="button"
+              onClick={() => onAxisSelect(axis.key)}
+              className={`absolute z-10 w-[176px] rounded-md border p-2 text-left transition ${
+                axis.positionClass
+              } ${
+                activeAxis === axis.key
+                  ? 'border-cyan-300 bg-cyan-300/15 shadow-[0_0_20px_rgba(0,212,255,0.25)]'
+                  : 'border-slate-700 bg-slate-950/80 hover:border-cyan-500/70'
+              }`}
+            >
+              <p className="text-[11px] uppercase tracking-wide text-slate-300">
+                {axis.label}
+              </p>
+              <p className="pt-1 text-xl font-semibold" style={{ color: datum.color }}>
+                {datum.score}
+              </p>
+            </button>
+          )
+        })}
+
         <ResponsiveContainer width="100%" height="100%">
-          <RadarChart data={chartData} outerRadius="72%">
+          <RadarChart data={chartData} outerRadius="67%">
             <PolarGrid stroke="#1f3b4d" />
-            <PolarAngleAxis
-              dataKey="axis"
-              tick={{ fill: '#d4f2ff', fontSize: 14, fontWeight: 600 }}
-            />
+            <PolarAngleAxis dataKey="axis" tick={false} />
             <PolarRadiusAxis
               angle={90}
               domain={[0, 100]}
               tick={false}
               axisLine={false}
+            />
+            <Radar
+              dataKey={() => 100}
+              stroke="#00d4ff"
+              fillOpacity={0}
+              strokeWidth={2}
             />
             <Radar
               dataKey="score"
@@ -68,31 +125,9 @@ function ArcReactorChart({ scores }: ArcReactorChartProps) {
           </RadarChart>
         </ResponsiveContainer>
       </div>
-
-      <div className="mt-3 grid gap-3 md:grid-cols-3">
-        {AXES.map((axis) => {
-          const datum = chartData.find((entry) => entry.axis === axis.label)
-          if (!datum) {
-            return null
-          }
-
-          return (
-            <div
-              key={axis.key}
-              className="rounded-md border border-slate-700 bg-slate-950/60 p-3"
-            >
-              <p className="text-xs uppercase tracking-wide text-slate-400">
-                {axis.label}
-              </p>
-              <p className="pt-1 text-2xl font-semibold" style={{ color: datum.color }}>
-                {datum.score}
-              </p>
-            </div>
-          )
-        })}
-      </div>
     </section>
   )
 }
 
+export type { DrillDownAxis }
 export default ArcReactorChart

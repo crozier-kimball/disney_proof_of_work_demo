@@ -245,7 +245,7 @@ Use this section to track actual implementation progress across sessions.
 - [x] Phase 1: Scaffold Vite + React + TypeScript + Tailwind
 - [x] Phase 2: Define types and place source-of-truth data in `src/data/productions.json`
 - [x] Phase 3: Build `ArcReactorChart`
-- [ ] Phase 4: Build `Header` with production selector + filter
+- [x] Phase 4: Build `Header` with production selector + filter
 - [ ] Phase 5: Build drill-down panels (Cost, Schedule, Quality)
 - [ ] Phase 6: Wire `useProductionData` and shared filter state
 - [ ] Phase 7: Build `JarvisPanel` UI with typewriter animation (local/static first)

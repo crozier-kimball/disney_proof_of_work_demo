@@ -247,7 +247,7 @@ Use this section to track actual implementation progress across sessions.
 - [x] Phase 3: Build `ArcReactorChart`
 - [x] Phase 4: Build `Header` with production selector + filter
 - [x] Phase 5: Build drill-down panels (Cost, Schedule, Quality)
-- [ ] Phase 6: Wire `useProductionData` and shared filter state
+- [x] Phase 6: Wire `useProductionData` and shared filter state
 - [ ] Phase 7: Build `JarvisPanel` UI with typewriter animation (local/static first)
 - [ ] Phase 8: Polish visuals and responsive behavior
 - [ ] Phase 9: README and deployment configuration

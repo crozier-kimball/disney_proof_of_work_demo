@@ -1,7 +1,11 @@
 import type { Production } from '../../types/production'
+import type { PeriodFilter } from '../Header/Header'
+import type { PeriodWindow } from '../../utils/periodMetrics'
 
 type CostDrillDownProps = {
   production: Production
+  period: PeriodFilter
+  periodWindow: PeriodWindow
 }
 
 const usdFormatter = new Intl.NumberFormat('en-US', {
@@ -10,13 +14,25 @@ const usdFormatter = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 })
 
-function CostDrillDown({ production }: CostDrillDownProps) {
+function CostDrillDown({ production, periodWindow }: CostDrillDownProps) {
+  const latestPoint = periodWindow.points[periodWindow.points.length - 1]
+  const expectedBudgetToDate = latestPoint
+    ? production.budget.total *
+      (latestPoint.week / Math.max(1, production.totalWeeks))
+    : null
+
   return (
     <section className="rounded-xl border border-slate-700 bg-slate-950/70 p-5">
       <h3 className="text-lg font-semibold text-cyan-200">Cost Variance (%)</h3>
       <p className="pt-1 text-sm text-slate-300">
         Department budget vs actuals and committed spend.
       </p>
+      {latestPoint && expectedBudgetToDate !== null && (
+        <p className="pt-2 text-sm text-cyan-200">
+          {periodWindow.label}: Spent to date {usdFormatter.format(latestPoint.budgetSpentToDate)}
+          {' '}vs expected {usdFormatter.format(expectedBudgetToDate)}
+        </p>
+      )}
 
       <div className="mt-4 overflow-x-auto">
         <table className="min-w-full text-left text-sm">

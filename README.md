@@ -1,73 +1,76 @@
-# React + TypeScript + Vite
+# Iron Triangle
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AI-augmented production health dashboard inspired by Disney/Marvel visual language.
 
-Currently, two official plugins are available:
+The app unifies the Iron Triangle dimensions for studio production tracking:
+- Cost Variance (%)
+- Schedule Adherence
+- Quality Index
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It includes:
+- Arc Reactor radar visualization with interactive axis drill-down
+- Production selector and period context controls
+- JARVIS panel with local typewriter briefing logic (pre-Copilot integration)
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + TypeScript
+- Vite
+- Tailwind CSS
+- Recharts
 
-## Expanding the ESLint configuration
+## Local development
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Default dev URL: `http://localhost:5173`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Quality checks
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run lint
+npm run build
 ```
+
+## Environment setup
+
+Copy `.env.example` to `.env` and fill values as needed:
+
+```bash
+cp .env.example .env
+```
+
+Environment variables:
+- `VITE_COPILOT_ENDPOINT` - Copilot Studio HTTP endpoint (used in Phase 10)
+- `VITE_BASE_PATH` - optional public base path for static hosting (defaults to `/`)
+
+## Deployment
+
+### Option A: Vercel (recommended)
+
+1. Import repository in Vercel
+2. Build command: `npm run build`
+3. Output directory: `dist`
+4. Add environment variables from `.env.example` if needed
+
+### Option B: GitHub Pages
+
+Set `VITE_BASE_PATH` before build so assets resolve correctly for your repo path.
+
+Example (PowerShell):
+
+```powershell
+$env:VITE_BASE_PATH="/<repo-name>/"
+npm run build
+```
+
+Then publish the `dist/` folder with your preferred GitHub Pages flow.
+
+## Current phase snapshot
+
+- Phase 0-8 complete (through visual polish and motion controls)
+- Phase 9 in progress (README + deployment packaging)
+- Phase 10 pending (Copilot Studio integration)

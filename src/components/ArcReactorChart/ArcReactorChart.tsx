@@ -94,7 +94,8 @@ function ArcReactorChart({
         }`}
       >
         <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
-          <div className="arc-reactor-backpulse h-[238px] w-[238px] rounded-full border border-cyan-400/35" />
+          {/* Circumscribes radar triangle: diameter ~88% of min(shell width, height) so ring clears outer triangle + stroke */}
+          <div className="arc-reactor-backpulse aspect-square w-[min(22rem,calc(min(100cqw,100cqh)*0.68))] max-w-[95%] rounded-full border border-cyan-400/35" />
           <div className="arc-reactor-core absolute h-6 w-6 rounded-full bg-cyan-300/80 shadow-[0_0_20px_rgba(0,212,255,0.85)]" />
         </div>
 

@@ -1,4 +1,10 @@
 import type { Production } from '../types/production'
+import {
+  averageAcceptanceRate,
+  averageDaysAheadBehind,
+  getPeriodWindow,
+  type PeriodView,
+} from './periodMetrics'
 
 export type IronTriangleScores = {
   cost: number
@@ -26,7 +32,43 @@ export function getHealthColor(score: number): string {
 
 export function calculateIronTriangleScores(
   production: Production,
+  period: PeriodView = 'week',
 ): IronTriangleScores {
+  const periodWindow = getPeriodWindow(production, period)
+  const timelinePoints = periodWindow.points
+
+  if (timelinePoints.length > 0) {
+    const latestPoint = timelinePoints[timelinePoints.length - 1]
+    const expectedBudgetToDate =
+      production.budget.total *
+      (latestPoint.week / Math.max(1, production.totalWeeks))
+    const variancePercent =
+      expectedBudgetToDate === 0
+        ? 0
+        : ((latestPoint.budgetSpentToDate - expectedBudgetToDate) /
+            expectedBudgetToDate) *
+          100
+    const cost = clampScore(100 - variancePercent * 5)
+
+    const averageDays = averageDaysAheadBehind(timelinePoints) ?? 0
+    const daysBehind = Math.max(0, -averageDays)
+    const totalProjectDays = production.totalWeeks * 7
+    const schedulePenalty = (daysBehind / totalProjectDays) * 100
+    const schedule = clampScore(100 - schedulePenalty)
+
+    const timelineAcceptance = averageAcceptanceRate(timelinePoints)
+    const quality =
+      timelineAcceptance === null
+        ? 100
+        : clampScore(timelineAcceptance * 100)
+
+    return {
+      cost: roundScore(cost),
+      schedule: roundScore(schedule),
+      quality: roundScore(quality),
+    }
+  }
+
   const totalBudget = production.budget.total
   const projectedTotal = production.budget.departments.reduce(
     (sum, department) => sum + department.committed,

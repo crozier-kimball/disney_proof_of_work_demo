@@ -20,6 +20,15 @@ export interface Deliverable {
   submittedDate: string | null
 }
 
+export interface TimelinePoint {
+  week: number
+  date: string
+  phase: 'Pre-Production' | 'Production' | 'Post-Production'
+  budgetSpentToDate: number
+  daysAheadBehind: number
+  acceptanceRate: number | null
+}
+
 export interface Production {
   id: string
   name: string
@@ -38,6 +47,7 @@ export interface Production {
     deliverables: Deliverable[]
     weeklyAcceptanceRate: number[]
   }
+  timeline: TimelinePoint[]
 }
 
 export interface ProductionDataset {

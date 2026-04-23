@@ -224,7 +224,39 @@
           }
         ],
         "weeklyAcceptanceRate": [0.84, 0.82, 0.81, 0.79, 0.80, 0.79, 0.80]
-      }
+      },
+      "timeline": [
+        { "week": 1,  "date": "2026-01-20", "phase": "Production",      "budgetSpentToDate": 3000000,  "daysAheadBehind": 0,  "acceptanceRate": null },
+        { "week": 2,  "date": "2026-01-27", "phase": "Production",      "budgetSpentToDate": 6800000,  "daysAheadBehind": 0,  "acceptanceRate": 0.84 },
+        { "week": 3,  "date": "2026-02-03", "phase": "Production",      "budgetSpentToDate": 11000000, "daysAheadBehind": -1, "acceptanceRate": 0.82 },
+        { "week": 4,  "date": "2026-02-10", "phase": "Production",      "budgetSpentToDate": 15500000, "daysAheadBehind": -2, "acceptanceRate": 0.81 },
+        { "week": 5,  "date": "2026-02-17", "phase": "Production",      "budgetSpentToDate": 21200000, "daysAheadBehind": -4, "acceptanceRate": 0.79 },
+        { "week": 6,  "date": "2026-02-24", "phase": "Production",      "budgetSpentToDate": 27400000, "daysAheadBehind": -5, "acceptanceRate": 0.80 },
+        { "week": 7,  "date": "2026-03-03", "phase": "Production",      "budgetSpentToDate": 32100000, "daysAheadBehind": -7, "acceptanceRate": 0.79 },
+        { "week": 8,  "date": "2026-03-10", "phase": "Production",      "budgetSpentToDate": 37200000, "daysAheadBehind": -9, "acceptanceRate": 0.80 },
+        { "week": 9,  "date": "2026-03-17", "phase": "Production",      "budgetSpentToDate": 41000000, "daysAheadBehind": -10,"acceptanceRate": 0.78 },
+        { "week": 10, "date": "2026-03-24", "phase": "Production",      "budgetSpentToDate": 43800000, "daysAheadBehind": -10,"acceptanceRate": 0.79 },
+        { "week": 11, "date": "2026-03-31", "phase": "Production",      "budgetSpentToDate": 45800000, "daysAheadBehind": -9, "acceptanceRate": 0.80 },
+        { "week": 12, "date": "2026-04-07", "phase": "Production",      "budgetSpentToDate": 47200000, "daysAheadBehind": -8, "acceptanceRate": 0.79 },
+        { "week": 13, "date": "2026-04-14", "phase": "Production",      "budgetSpentToDate": 48100000, "daysAheadBehind": -7, "acceptanceRate": 0.80 },
+        { "week": 14, "date": "2026-04-21", "phase": "Production",      "budgetSpentToDate": 48800000, "daysAheadBehind": -7, "acceptanceRate": 0.81 },
+        { "week": 15, "date": "2026-04-28", "phase": "Post-Production", "budgetSpentToDate": 49800000, "daysAheadBehind": -6, "acceptanceRate": 0.82 },
+        { "week": 16, "date": "2026-05-05", "phase": "Post-Production", "budgetSpentToDate": 50600000, "daysAheadBehind": -5, "acceptanceRate": 0.84 },
+        { "week": 17, "date": "2026-05-12", "phase": "Post-Production", "budgetSpentToDate": 51200000, "daysAheadBehind": -4, "acceptanceRate": 0.85 },
+        { "week": 18, "date": "2026-05-19", "phase": "Post-Production", "budgetSpentToDate": 51700000, "daysAheadBehind": -3, "acceptanceRate": 0.86 },
+        { "week": 19, "date": "2026-05-26", "phase": "Post-Production", "budgetSpentToDate": 52000000, "daysAheadBehind": -2, "acceptanceRate": 0.87 },
+        { "week": 20, "date": "2026-06-02", "phase": "Post-Production", "budgetSpentToDate": 52300000, "daysAheadBehind": -1, "acceptanceRate": 0.88 },
+        { "week": 21, "date": "2026-06-09", "phase": "Post-Production", "budgetSpentToDate": 52500000, "daysAheadBehind": 0,  "acceptanceRate": 0.88 },
+        { "week": 22, "date": "2026-06-16", "phase": "Post-Production", "budgetSpentToDate": 52650000, "daysAheadBehind": 0,  "acceptanceRate": 0.89 },
+        { "week": 23, "date": "2026-06-23", "phase": "Post-Production", "budgetSpentToDate": 52720000, "daysAheadBehind": 1,  "acceptanceRate": 0.90 },
+        { "week": 24, "date": "2026-06-30", "phase": "Post-Production", "budgetSpentToDate": 52760000, "daysAheadBehind": 1,  "acceptanceRate": 0.91 },
+        { "week": 25, "date": "2026-07-07", "phase": "Post-Production", "budgetSpentToDate": 52780000, "daysAheadBehind": 1,  "acceptanceRate": 0.91 },
+        { "week": 26, "date": "2026-07-14", "phase": "Post-Production", "budgetSpentToDate": 52795000, "daysAheadBehind": 2,  "acceptanceRate": 0.92 },
+        { "week": 27, "date": "2026-07-21", "phase": "Post-Production", "budgetSpentToDate": 52800000, "daysAheadBehind": 2,  "acceptanceRate": 0.93 },
+        { "week": 28, "date": "2026-07-28", "phase": "Post-Production", "budgetSpentToDate": 52800000, "daysAheadBehind": 2,  "acceptanceRate": 0.94 },
+        { "week": 29, "date": "2026-08-04", "phase": "Post-Production", "budgetSpentToDate": 52800000, "daysAheadBehind": 2,  "acceptanceRate": 0.94 },
+        { "week": 30, "date": "2026-08-11", "phase": "Post-Production", "budgetSpentToDate": 52800000, "daysAheadBehind": 2,  "acceptanceRate": 0.94 }
+      ]
     },
     {
       "id": "prod-bifrost",
@@ -416,7 +448,34 @@
           }
         ],
         "weeklyAcceptanceRate": [0.90, 0.91, 0.89, 0.92]
-      }
+      },
+      "timeline": [
+        { "week": 1,  "date": "2026-02-02", "phase": "Production",      "budgetSpentToDate": 2700000,  "daysAheadBehind": 1,  "acceptanceRate": null },
+        { "week": 2,  "date": "2026-02-09", "phase": "Production",      "budgetSpentToDate": 5300000,  "daysAheadBehind": 1,  "acceptanceRate": 0.90 },
+        { "week": 3,  "date": "2026-02-16", "phase": "Production",      "budgetSpentToDate": 8000000,  "daysAheadBehind": 1,  "acceptanceRate": 0.91 },
+        { "week": 4,  "date": "2026-02-23", "phase": "Production",      "budgetSpentToDate": 10700000, "daysAheadBehind": 1,  "acceptanceRate": 0.89 },
+        { "week": 5,  "date": "2026-03-02", "phase": "Production",      "budgetSpentToDate": 13300000, "daysAheadBehind": 1,  "acceptanceRate": 0.92 },
+        { "week": 6,  "date": "2026-03-09", "phase": "Production",      "budgetSpentToDate": 15900000, "daysAheadBehind": 1,  "acceptanceRate": 0.90 },
+        { "week": 7,  "date": "2026-03-16", "phase": "Production",      "budgetSpentToDate": 18400000, "daysAheadBehind": 1,  "acceptanceRate": 0.91 },
+        { "week": 8,  "date": "2026-03-23", "phase": "Production",      "budgetSpentToDate": 21000000, "daysAheadBehind": 0,  "acceptanceRate": 0.92 },
+        { "week": 9,  "date": "2026-03-30", "phase": "Production",      "budgetSpentToDate": 23200000, "daysAheadBehind": 0,  "acceptanceRate": 0.91 },
+        { "week": 10, "date": "2026-04-06", "phase": "Production",      "budgetSpentToDate": 25200000, "daysAheadBehind": 0,  "acceptanceRate": 0.92 },
+        { "week": 11, "date": "2026-04-13", "phase": "Production",      "budgetSpentToDate": 27000000, "daysAheadBehind": 0,  "acceptanceRate": 0.91 },
+        { "week": 12, "date": "2026-04-20", "phase": "Production",      "budgetSpentToDate": 28500000, "daysAheadBehind": 0,  "acceptanceRate": 0.92 },
+        { "week": 13, "date": "2026-04-27", "phase": "Post-Production", "budgetSpentToDate": 29600000, "daysAheadBehind": 0,  "acceptanceRate": 0.93 },
+        { "week": 14, "date": "2026-05-04", "phase": "Post-Production", "budgetSpentToDate": 30400000, "daysAheadBehind": 1,  "acceptanceRate": 0.93 },
+        { "week": 15, "date": "2026-05-11", "phase": "Post-Production", "budgetSpentToDate": 31000000, "daysAheadBehind": 1,  "acceptanceRate": 0.94 },
+        { "week": 16, "date": "2026-05-18", "phase": "Post-Production", "budgetSpentToDate": 31400000, "daysAheadBehind": 1,  "acceptanceRate": 0.94 },
+        { "week": 17, "date": "2026-05-25", "phase": "Post-Production", "budgetSpentToDate": 31700000, "daysAheadBehind": 1,  "acceptanceRate": 0.95 },
+        { "week": 18, "date": "2026-06-01", "phase": "Post-Production", "budgetSpentToDate": 31900000, "daysAheadBehind": 1,  "acceptanceRate": 0.95 },
+        { "week": 19, "date": "2026-06-08", "phase": "Post-Production", "budgetSpentToDate": 32100000, "daysAheadBehind": 1,  "acceptanceRate": 0.95 },
+        { "week": 20, "date": "2026-06-15", "phase": "Post-Production", "budgetSpentToDate": 32300000, "daysAheadBehind": 1,  "acceptanceRate": 0.96 },
+        { "week": 21, "date": "2026-06-22", "phase": "Post-Production", "budgetSpentToDate": 32450000, "daysAheadBehind": 1,  "acceptanceRate": 0.96 },
+        { "week": 22, "date": "2026-06-29", "phase": "Post-Production", "budgetSpentToDate": 32530000, "daysAheadBehind": 1,  "acceptanceRate": 0.96 },
+        { "week": 23, "date": "2026-07-06", "phase": "Post-Production", "budgetSpentToDate": 32570000, "daysAheadBehind": 1,  "acceptanceRate": 0.97 },
+        { "week": 24, "date": "2026-07-13", "phase": "Post-Production", "budgetSpentToDate": 32590000, "daysAheadBehind": 1,  "acceptanceRate": 0.97 },
+        { "week": 25, "date": "2026-07-20", "phase": "Post-Production", "budgetSpentToDate": 32600000, "daysAheadBehind": 1,  "acceptanceRate": 0.97 }
+      ]
     },
     {
       "id": "prod-mjolnir",
@@ -676,7 +735,43 @@
           }
         ],
         "weeklyAcceptanceRate": [0.88, 0.85, 0.82, 0.76, 0.70, 0.64, 0.61, 0.58, 0.56]
-      }
+      },
+      "timeline": [
+        { "week": 1,  "date": "2025-12-15", "phase": "Production",      "budgetSpentToDate": 4000000,  "daysAheadBehind": 0,  "acceptanceRate": null },
+        { "week": 2,  "date": "2025-12-22", "phase": "Production",      "budgetSpentToDate": 8200000,  "daysAheadBehind": 1,  "acceptanceRate": 0.88 },
+        { "week": 3,  "date": "2025-12-29", "phase": "Production",      "budgetSpentToDate": 12500000, "daysAheadBehind": 2,  "acceptanceRate": 0.85 },
+        { "week": 4,  "date": "2026-01-05", "phase": "Production",      "budgetSpentToDate": 17000000, "daysAheadBehind": 3,  "acceptanceRate": 0.82 },
+        { "week": 5,  "date": "2026-01-12", "phase": "Production",      "budgetSpentToDate": 21500000, "daysAheadBehind": 4,  "acceptanceRate": 0.76 },
+        { "week": 6,  "date": "2026-01-19", "phase": "Production",      "budgetSpentToDate": 25800000, "daysAheadBehind": 4,  "acceptanceRate": 0.70 },
+        { "week": 7,  "date": "2026-01-26", "phase": "Production",      "budgetSpentToDate": 29900000, "daysAheadBehind": 5,  "acceptanceRate": 0.64 },
+        { "week": 8,  "date": "2026-02-02", "phase": "Production",      "budgetSpentToDate": 33800000, "daysAheadBehind": 5,  "acceptanceRate": 0.61 },
+        { "week": 9,  "date": "2026-02-09", "phase": "Production",      "budgetSpentToDate": 37200000, "daysAheadBehind": 5,  "acceptanceRate": 0.58 },
+        { "week": 10, "date": "2026-02-16", "phase": "Production",      "budgetSpentToDate": 40400000, "daysAheadBehind": 6,  "acceptanceRate": 0.56 },
+        { "week": 11, "date": "2026-02-23", "phase": "Production",      "budgetSpentToDate": 43200000, "daysAheadBehind": 6,  "acceptanceRate": 0.55 },
+        { "week": 12, "date": "2026-03-02", "phase": "Production",      "budgetSpentToDate": 45600000, "daysAheadBehind": 7,  "acceptanceRate": 0.57 },
+        { "week": 13, "date": "2026-03-09", "phase": "Production",      "budgetSpentToDate": 47700000, "daysAheadBehind": 7,  "acceptanceRate": 0.58 },
+        { "week": 14, "date": "2026-03-16", "phase": "Production",      "budgetSpentToDate": 49500000, "daysAheadBehind": 7,  "acceptanceRate": 0.60 },
+        { "week": 15, "date": "2026-03-23", "phase": "Production",      "budgetSpentToDate": 51100000, "daysAheadBehind": 7,  "acceptanceRate": 0.62 },
+        { "week": 16, "date": "2026-03-30", "phase": "Production",      "budgetSpentToDate": 52500000, "daysAheadBehind": 7,  "acceptanceRate": 0.64 },
+        { "week": 17, "date": "2026-04-06", "phase": "Post-Production", "budgetSpentToDate": 54200000, "daysAheadBehind": 7,  "acceptanceRate": 0.68 },
+        { "week": 18, "date": "2026-04-13", "phase": "Post-Production", "budgetSpentToDate": 55700000, "daysAheadBehind": 7,  "acceptanceRate": 0.72 },
+        { "week": 19, "date": "2026-04-20", "phase": "Post-Production", "budgetSpentToDate": 57000000, "daysAheadBehind": 7,  "acceptanceRate": 0.75 },
+        { "week": 20, "date": "2026-04-27", "phase": "Post-Production", "budgetSpentToDate": 58200000, "daysAheadBehind": 7,  "acceptanceRate": 0.78 },
+        { "week": 21, "date": "2026-05-04", "phase": "Post-Production", "budgetSpentToDate": 59200000, "daysAheadBehind": 7,  "acceptanceRate": 0.80 },
+        { "week": 22, "date": "2026-05-11", "phase": "Post-Production", "budgetSpentToDate": 60100000, "daysAheadBehind": 7,  "acceptanceRate": 0.82 },
+        { "week": 23, "date": "2026-05-18", "phase": "Post-Production", "budgetSpentToDate": 60900000, "daysAheadBehind": 7,  "acceptanceRate": 0.84 },
+        { "week": 24, "date": "2026-05-25", "phase": "Post-Production", "budgetSpentToDate": 61600000, "daysAheadBehind": 7,  "acceptanceRate": 0.85 },
+        { "week": 25, "date": "2026-06-01", "phase": "Post-Production", "budgetSpentToDate": 62200000, "daysAheadBehind": 7,  "acceptanceRate": 0.87 },
+        { "week": 26, "date": "2026-06-08", "phase": "Post-Production", "budgetSpentToDate": 62700000, "daysAheadBehind": 7,  "acceptanceRate": 0.88 },
+        { "week": 27, "date": "2026-06-15", "phase": "Post-Production", "budgetSpentToDate": 63100000, "daysAheadBehind": 7,  "acceptanceRate": 0.89 },
+        { "week": 28, "date": "2026-06-22", "phase": "Post-Production", "budgetSpentToDate": 63400000, "daysAheadBehind": 7,  "acceptanceRate": 0.90 },
+        { "week": 29, "date": "2026-06-29", "phase": "Post-Production", "budgetSpentToDate": 63580000, "daysAheadBehind": 7,  "acceptanceRate": 0.91 },
+        { "week": 30, "date": "2026-07-06", "phase": "Post-Production", "budgetSpentToDate": 63660000, "daysAheadBehind": 7,  "acceptanceRate": 0.92 },
+        { "week": 31, "date": "2026-07-13", "phase": "Post-Production", "budgetSpentToDate": 63695000, "daysAheadBehind": 7,  "acceptanceRate": 0.93 },
+        { "week": 32, "date": "2026-07-20", "phase": "Post-Production", "budgetSpentToDate": 63707000, "daysAheadBehind": 7,  "acceptanceRate": 0.94 },
+        { "week": 33, "date": "2026-07-27", "phase": "Post-Production", "budgetSpentToDate": 63707000, "daysAheadBehind": 7,  "acceptanceRate": 0.95 },
+        { "week": 34, "date": "2026-08-03", "phase": "Post-Production", "budgetSpentToDate": 63707000, "daysAheadBehind": 7,  "acceptanceRate": 0.96 }
+      ]
     }
   ]
 }

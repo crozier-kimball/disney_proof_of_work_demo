@@ -1,7 +1,12 @@
 import type { Production } from '../../types/production'
+import type { PeriodFilter } from '../Header/Header'
+import type { PeriodWindow } from '../../utils/periodMetrics'
+import { averageDaysAheadBehind } from '../../utils/periodMetrics'
 
 type ScheduleDrillDownProps = {
   production: Production
+  period: PeriodFilter
+  periodWindow: PeriodWindow
 }
 
 function getStatusClasses(status: 'complete' | 'delayed' | 'projected'): string {
@@ -10,7 +15,10 @@ function getStatusClasses(status: 'complete' | 'delayed' | 'projected'): string 
   return 'bg-amber-500/20 text-amber-300'
 }
 
-function ScheduleDrillDown({ production }: ScheduleDrillDownProps) {
+function ScheduleDrillDown({ production, periodWindow }: ScheduleDrillDownProps) {
+  const averageDays = averageDaysAheadBehind(periodWindow.points)
+  const daysValue = averageDays ?? production.schedule.daysAheadBehind
+
   return (
     <section className="rounded-xl border border-slate-700 bg-slate-950/70 p-5">
       <h3 className="text-lg font-semibold text-cyan-200">Schedule Adherence</h3>
@@ -18,13 +26,11 @@ function ScheduleDrillDown({ production }: ScheduleDrillDownProps) {
         Milestone timeline with planned vs actual tracking.
       </p>
       <p className="pt-3 text-sm text-slate-300">
-        Days ahead/behind:{' '}
+        {periodWindow.label} avg days ahead/behind:{' '}
         <span
-          className={
-            production.schedule.daysAheadBehind < 0 ? 'text-red-300' : 'text-green-300'
-          }
+          className={daysValue < 0 ? 'text-red-300' : 'text-green-300'}
         >
-          {production.schedule.daysAheadBehind}
+          {daysValue.toFixed(1)}
         </span>
       </p>
 

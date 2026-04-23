@@ -58,9 +58,13 @@ Designed to tell three different health stories and make the JARVIS commentary i
 | Project Mjolnir | 🟢 Under | 🟢 Ahead | 🔴 Struggling | Quality is the leading indicator to watch — the interesting case |
 
 **Axis score calculations:**
-- **Cost health (0–100):** `100 - (variance% × 5)` — on budget = 100, 10% over = 50, 20% over = 0
-- **Schedule health (0–100):** Based on days behind relative to total project duration; 4 days behind on a 14-week project ≈ 90
-- **Quality health (0–100):** First-pass acceptance rate — `(approved / submitted) × 100`
+- **Cost health (0–100):** `100 - (variance% × 5)` — on budget = 100, 10% over = 50, 20% over = 0  
+  - *Week view:* variance vs expected spend-to-date at the active `weekNumber` (from `timeline`).  
+  - *Month view:* same formula using the last week in the active 4-week month bucket.
+- **Schedule health (0–100):** Based on days behind relative to total project duration; 4 days behind on a 14-week project ≈ 90  
+  - *Week / month:* uses `daysAheadBehind` from `timeline` (single week vs averaged over the month window).
+- **Quality health (0–100):** First-pass acceptance rate — `(approved / submitted) × 100`  
+  - *Week / month:* uses `acceptanceRate` from `timeline` (single week vs averaged over the month window).
 
 ---
 
@@ -88,7 +92,16 @@ interface Deliverable {
   name: string
   status: 'approved' | 'in-revision' | 'pending'
   revisionCycles: number
-  submittedDate: string
+  submittedDate: string | null
+}
+
+interface TimelinePoint {
+  week: number
+  date: string
+  phase: 'Pre-Production' | 'Production' | 'Post-Production'
+  budgetSpentToDate: number
+  daysAheadBehind: number
+  acceptanceRate: number | null
 }
 
 interface Production {
@@ -109,6 +122,7 @@ interface Production {
     deliverables: Deliverable[]
     weeklyAcceptanceRate: number[]  // 7-week trend
   }
+  timeline: TimelinePoint[]  // extended history for week/month slicing
 }
 ```
 
@@ -250,8 +264,9 @@ Use this section to track actual implementation progress across sessions.
 - [x] Phase 6: Wire `useProductionData` and shared filter state
 - [x] Phase 7: Build `JarvisPanel` UI with typewriter animation (local/static first)
 - [x] Phase 8: Polish visuals and responsive behavior
-- [ ] Phase 9: README and deployment configuration
+- [x] Phase 9: README and deployment configuration
 - [ ] Phase 10: Copilot Studio integration layer (separate exploration stream)
+- [x] Scope add-on: Week/Month timeline slicing using extended mock data
 
 ---
 
@@ -259,29 +274,29 @@ Use this section to track actual implementation progress across sessions.
 
 **Setup**
 - [ ] `npm run dev` serves without errors
-- [ ] TypeScript compiles clean (`npm run build`)
-- [ ] No API keys in source (env vars only, `.env.example` committed)
+- [x] TypeScript compiles clean (`npm run build`)
+- [x] No API keys in source (env vars only, `.env.example` committed)
 
 **Core functionality**
-- [ ] Radar chart renders with all 3 axes and correct RAG colors
-- [ ] Clicking an axis opens the correct drill-down panel
-- [ ] Production selector switches data across all components
-- [ ] Filter changes trigger JARVIS panel refresh
+- [x] Radar chart renders with all 3 axes and correct RAG colors
+- [x] Clicking an axis opens the correct drill-down panel
+- [x] Production selector switches data across all components
+- [x] Filter changes trigger JARVIS panel refresh (includes Week/Month timeline slicing)
 
 **JARVIS**
 - [ ] Copilot Studio endpoint returns a structured response
-- [ ] Typewriter effect plays on new JARVIS output
+- [x] Typewriter effect plays on new JARVIS output
 - [ ] Fallback renders if endpoint is unavailable
-- [ ] Highlights and pitfalls render as separate lists
+- [x] Highlights and pitfalls render as separate lists
 
 **Polish**
-- [ ] Radar has subtle pulse animation
+- [x] Radar has subtle pulse animation
 - [ ] Layout holds at 1280px and 1920px
 - [ ] No console errors in production build
 
 **Packaging**
 - [ ] Public GitHub repo, clean commit history
-- [ ] README explains the product, how to run it, tech stack
+- [x] README explains the product, how to run it, tech stack
 - [ ] Loom link accessible and embedded in README
 - [ ] Submission package ready: resume + LinkedIn + GitHub URL
 

@@ -15,11 +15,12 @@ function App() {
     activeAxis,
     setActiveAxis,
     activeProduction,
+    periodWindow,
     scores,
   } = useProductionData()
   const jarvis = useJarvis(activeProduction, scores, selectedPeriod)
 
-  if (!activeProduction || productions.length === 0 || !scores) {
+  if (!activeProduction || productions.length === 0 || !scores || !periodWindow) {
     return null
   }
 
@@ -34,30 +35,33 @@ function App() {
           onPeriodChange={setSelectedPeriod}
         />
         <p className="max-w-3xl text-slate-300">
-          Phase 8 complete: layout and visual polish now add stronger arc-reactor
-          glow language and improved large-screen structure.
+          Week/month period slicing is now wired to timeline-aware score
+          calculations, JARVIS context, and drill-down summaries.
         </p>
         <p className="text-sm text-cyan-200">
           Active production: {activeProduction.name} (Week{' '}
           {activeProduction.weekNumber}/{activeProduction.totalWeeks}) • Period:{' '}
-          {selectedPeriod === 'week' ? 'Week' : 'Month'}
+          {periodWindow.label}
         </p>
 
-        <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
-          <ArcReactorChart
-            scores={scores}
-            activeAxis={activeAxis}
-            onAxisSelect={setActiveAxis}
-          />
-          <JarvisPanel
-            key={jarvis.summary}
-            summary={jarvis.summary}
-            highlights={jarvis.highlights}
-            pitfalls={jarvis.pitfalls}
-          />
-        </div>
+        <JarvisPanel
+          key={jarvis.summary}
+          summary={jarvis.summary}
+          highlights={jarvis.highlights}
+          pitfalls={jarvis.pitfalls}
+        />
+        <ArcReactorChart
+          scores={scores}
+          activeAxis={activeAxis}
+          onAxisSelect={setActiveAxis}
+        />
 
-        <DrillDownPanel production={activeProduction} activeAxis={activeAxis} />
+        <DrillDownPanel
+          production={activeProduction}
+          activeAxis={activeAxis}
+          period={selectedPeriod}
+          periodWindow={periodWindow}
+        />
       </section>
     </main>
   )

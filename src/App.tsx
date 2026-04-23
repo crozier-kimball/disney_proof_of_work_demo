@@ -1,7 +1,9 @@
 import ArcReactorChart from './components/ArcReactorChart/ArcReactorChart'
 import DrillDownPanel from './components/DrillDown/DrillDownPanel'
 import Header from './components/Header/Header'
+import JarvisPanel from './components/JarvisPanel/JarvisPanel'
 import useProductionData from './hooks/useProductionData'
+import useJarvis from './hooks/useJarvis'
 
 function App() {
   const {
@@ -15,6 +17,7 @@ function App() {
     activeProduction,
     scores,
   } = useProductionData()
+  const jarvis = useJarvis(activeProduction, scores, selectedPeriod)
 
   if (!activeProduction || productions.length === 0 || !scores) {
     return null
@@ -31,14 +34,20 @@ function App() {
           onPeriodChange={setSelectedPeriod}
         />
         <p className="max-w-3xl text-slate-300">
-          Phase 6 complete: production, filter, score, and axis selection logic
-          now lives in a dedicated hook (`useProductionData`).
+          Phase 7 complete: JARVIS panel now renders a local AI-style briefing
+          with typewriter summary, highlights, and pitfalls.
         </p>
         <p className="text-sm text-cyan-200">
           Active production: {activeProduction.name} (Week{' '}
           {activeProduction.weekNumber}/{activeProduction.totalWeeks}) • Period:{' '}
           {selectedPeriod === 'week' ? 'Week' : 'Month'}
         </p>
+        <JarvisPanel
+          key={jarvis.summary}
+          summary={jarvis.summary}
+          highlights={jarvis.highlights}
+          pitfalls={jarvis.pitfalls}
+        />
         <ArcReactorChart
           scores={scores}
           activeAxis={activeAxis}

@@ -27,7 +27,7 @@ function buildFallback(
   const qualityBand = getScoreBand(scores.quality)
   const periodLabel = period === 'week' ? 'weekly' : 'monthly'
 
-  const summary = `${production.name} is in ${production.phase.toLowerCase()} phase (week ${production.weekNumber} of ${production.totalWeeks}). In ${periodLabel} view, cost is ${costBand}, schedule is ${scheduleBand}, and quality is ${qualityBand}.`
+  const summary = `${production.name} is in ${production.phase.toLowerCase()} phase (week ${production.weekNumber} of ${production.totalWeeks}). In ${periodLabel} view, cost is ${costBand}, timeline is ${scheduleBand}, and quality is ${qualityBand}.`
 
   const highlights: string[] = []
   const pitfalls: string[] = []
@@ -36,9 +36,9 @@ function buildFallback(
   else if (scores.cost >= 60) pitfalls.push('Cost variance is trending above target and needs oversight.')
   else pitfalls.push('Cost is in critical variance territory; immediate intervention advised.')
 
-  if (scores.schedule >= 80) highlights.push('Schedule adherence is stable against current milestone cadence.')
-  else if (scores.schedule >= 60) pitfalls.push('Schedule slippage is visible and may compound downstream.')
-  else pitfalls.push('Schedule risk is critical and threatens delivery confidence.')
+  if (scores.schedule >= 80) highlights.push('Timeline is stable against current milestone cadence.')
+  else if (scores.schedule >= 60) pitfalls.push('Timeline slippage is visible and may compound downstream.')
+  else pitfalls.push('Timeline risk is critical and threatens delivery confidence.')
 
   if (scores.quality >= 80) highlights.push('Quality index indicates strong first-pass acceptance.')
   else if (scores.quality >= 60) pitfalls.push('Quality performance is mixed; revisions are climbing.')

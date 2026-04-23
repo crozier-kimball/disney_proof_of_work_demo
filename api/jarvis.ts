@@ -41,7 +41,7 @@ export default async function handler(req: Request): Promise<Response> {
   const trendSummary = recentTrend
     .map(
       (p) =>
-        `Week ${p.week}: budget spent ${(p.budgetSpentToDate / 1000).toFixed(0)}K, schedule ${p.daysAheadBehind >= 0 ? '+' : ''}${p.daysAheadBehind}d, quality ${p.acceptanceRate !== null ? `${(p.acceptanceRate * 100).toFixed(0)}%` : 'N/A'}`,
+        `Week ${p.week}: budget spent ${(p.budgetSpentToDate / 1000).toFixed(0)}K, days vs plan ${p.daysAheadBehind >= 0 ? '+' : ''}${p.daysAheadBehind}d, quality ${p.acceptanceRate !== null ? `${(p.acceptanceRate * 100).toFixed(0)}%` : 'N/A'}`,
     )
     .join('\n')
 
@@ -58,10 +58,10 @@ PRODUCTION: ${productionName}
 PHASE: ${phase} (Week ${weekNumber} of ${totalWeeks} — ${weekProgress}% complete, ${stageContext})
 VIEW: ${period}
 
-CURRENT SCORES (0–100, higher is healthier):
-- Cost health: ${scores.cost}/100
-- Schedule health: ${scores.schedule}/100
-- Quality health: ${scores.quality}/100
+CURRENT SCORES (0–100, higher is healthier; pillars: Cost, Timeline, Quality):
+- Cost: ${scores.cost}/100
+- Timeline: ${scores.schedule}/100
+- Quality: ${scores.quality}/100
 
 RECENT TREND (last ${recentTrend.length} weeks):
 ${trendSummary}
@@ -72,9 +72,9 @@ SCORING GUIDE:
 - 0–59: critical, requires immediate intervention
 
 CORRELATION RULES (apply these when relevant):
-- Cost < 60 AND Schedule < 60: likely correlated pressure — reshoot, scope creep, or crew overrun driving both
-- Schedule ahead AND Quality < 60: rushing signal — speed is costing quality, first-pass rate is suffering
-- Cost < 60 AND Schedule ahead: overspend not explained by delays — dig into department variance
+- Cost < 60 AND Timeline < 60: likely correlated pressure — reshoot, scope creep, or crew overrun driving both
+- Ahead on timeline (positive days-ahead buffer) AND Quality < 60: rushing signal — speed is costing quality, first-pass rate is suffering
+- Cost < 60 AND ahead on timeline: overspend not explained by delays — dig into department variance
 - All three > 80: clean production — call out what's working and why it matters at this stage
 - Any axis declining 3+ weeks in a row: trajectory is the story, not the current number
 - Late-stage (>75% complete) with any axis < 60: delivery confidence is now at risk, escalate language accordingly

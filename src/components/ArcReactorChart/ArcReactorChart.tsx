@@ -27,17 +27,17 @@ const AXES: Array<{
 }> = [
   {
     key: 'cost',
-    label: 'Cost Variance (%)',
+    label: 'Cost',
     positionClass: 'left-1/2 top-0 -translate-x-1/2 -translate-y-1/2',
   },
   {
     key: 'schedule',
-    label: 'Schedule Adherence',
+    label: 'Timeline',
     positionClass: 'right-0 top-[58%] translate-x-1/3 -translate-y-1/2',
   },
   {
     key: 'quality',
-    label: 'Quality Index',
+    label: 'Quality',
     positionClass: 'left-0 top-[58%] -translate-x-1/3 -translate-y-1/2',
   },
 ] as const
@@ -51,19 +51,19 @@ function ArcReactorChart({
   const chartData = [
     {
       key: 'cost',
-      axis: 'Cost Variance (%)',
+      axis: 'Cost',
       score: scores.cost,
       color: getHealthColor(scores.cost),
     },
     {
       key: 'schedule',
-      axis: 'Schedule Adherence',
+      axis: 'Timeline',
       score: scores.schedule,
       color: getHealthColor(scores.schedule),
     },
     {
       key: 'quality',
-      axis: 'Quality Index',
+      axis: 'Quality',
       score: scores.quality,
       color: getHealthColor(scores.quality),
     },

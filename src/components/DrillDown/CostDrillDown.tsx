@@ -23,7 +23,7 @@ function CostDrillDown({ production, periodWindow }: CostDrillDownProps) {
 
   return (
     <section className="rounded-xl border border-slate-700 bg-slate-950/70 p-5">
-      <h3 className="text-lg font-semibold text-cyan-200">Cost Variance (%)</h3>
+      <h3 className="text-lg font-semibold text-cyan-200">Cost</h3>
       <p className="pt-1 text-sm text-slate-300">
         Department budget vs actuals and committed spend.
       </p>

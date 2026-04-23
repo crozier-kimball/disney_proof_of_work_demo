@@ -1,76 +1,83 @@
 # Iron Triangle
 
-AI-augmented production health dashboard inspired by Disney/Marvel visual language.
+AI-augmented production health dashboard for studio finance and production executives.
 
-The app unifies the Iron Triangle dimensions for studio production tracking:
-- Cost Variance (%)
-- Schedule Adherence
-- Quality Index
+**[Live Demo](https://your-vercel-url.vercel.app)** · **[Walkthrough](https://your-loom-url)**
 
-It includes:
-- Arc Reactor radar visualization with interactive axis drill-down
-- Production selector and period context controls
-- JARVIS panel with local typewriter briefing logic (pre-Copilot integration)
+---
+
+## What it is
+
+Iron Triangle unifies the three dimensions of production health — cost, schedule, and quality — into a single radar visualization. JARVIS, an AI analyst layer powered by Claude, reads the data and briefs the user in executive language: what the chart shows, what it doesn't, and where to focus.
+
+Built as a proof-of-work for Disney Studio Production Technology. The arc reactor / Iron Triangle metaphor connects to Marvel IP and maps directly to the classic PM constraint triple.
+
+---
+
+## Features
+
+- **Arc Reactor radar chart** — three axes glow in RAG color (green / amber / red) with a pulse animation
+- **Interactive drill-downs** — click any axis to open department-level cost variance, milestone timeline, or quality acceptance rate detail
+- **Production selector** — switch between three productions, each telling a different health story
+- **Week / Month period filter** — timeline-aware score calculations change as you move through the production window
+- **JARVIS briefing panel** — real AI responses via Claude Haiku, with typewriter render effect. Surfaces cross-axis correlations and trend direction, not just current scores. Falls back to template logic if the API is unavailable.
+
+---
 
 ## Tech stack
 
-- React 19 + TypeScript
-- Vite
-- Tailwind CSS
-- Recharts
+| Layer | Choice |
+|-------|--------|
+| Framework | React 19 + TypeScript + Vite |
+| Charts | Recharts (RadarChart) |
+| Styling | Tailwind CSS |
+| AI | Claude Haiku 4.5 via Anthropic API |
+| Serverless | Vercel edge function (`/api/jarvis`) |
+| Data | Mock JSON — three productions with full timeline history |
+
+---
 
 ## Local development
 
 ```bash
 npm install
+cp .env.example .env
+# add your ANTHROPIC_API_KEY to .env
 npm run dev
 ```
 
-Default dev URL: `http://localhost:5173`
-
-## Quality checks
+JARVIS falls back to template-based summaries locally (Vite doesn't run serverless functions). To test the full AI integration locally:
 
 ```bash
-npm run lint
-npm run build
+npm install -g vercel
+vercel dev
 ```
 
-## Environment setup
+---
 
-Copy `.env.example` to `.env` and fill values as needed:
+## Environment variables
 
-```bash
-cp .env.example .env
-```
+| Variable | Purpose |
+|----------|---------|
+| `ANTHROPIC_API_KEY` | Anthropic API key — powers JARVIS briefings |
+| `VITE_BASE_PATH` | Optional base path for static hosting (defaults to `/`) |
 
-Environment variables:
-- `VITE_COPILOT_ENDPOINT` - Copilot Studio HTTP endpoint (used in Phase 10)
-- `VITE_BASE_PATH` - optional public base path for static hosting (defaults to `/`)
+---
 
 ## Deployment
 
-### Option A: Vercel (recommended)
+Deployed on Vercel. Import the repo, add `ANTHROPIC_API_KEY` as an environment variable, and deploy. Vercel auto-detects Vite and the `api/` serverless function directory.
 
-1. Import repository in Vercel
-2. Build command: `npm run build`
-3. Output directory: `dist`
-4. Add environment variables from `.env.example` if needed
+---
 
-### Option B: GitHub Pages
+## The three productions
 
-Set `VITE_BASE_PATH` before build so assets resolve correctly for your repo path.
+| Production | Story |
+|------------|-------|
+| Project Asgard | Cost and schedule both stressed — correlated reshoot pressure |
+| Project Bifrost | Clean across all three axes — the contrast case |
+| Project Mjolnir | Under budget and ahead of schedule, but quality is the leading risk signal |
 
-Example (PowerShell):
+---
 
-```powershell
-$env:VITE_BASE_PATH="/<repo-name>/"
-npm run build
-```
-
-Then publish the `dist/` folder with your preferred GitHub Pages flow.
-
-## Current phase snapshot
-
-- Phase 0-8 complete (through visual polish and motion controls)
-- Phase 9 in progress (README + deployment packaging)
-- Phase 10 pending (Copilot Studio integration)
+*Built by Crozier Kimball*
